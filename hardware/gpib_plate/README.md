@@ -65,6 +65,7 @@ Ready-made files in [`print/`](print/):
 |---|---|
 | `hydra_wemos_fit_test.3mf` | **print this first** (≈5 min): a thin plate with the tongue and the two holes, to check the fit in the GPIB slot and the hole spacing |
 | `hydra_wemos_plate_X2D.3mf` | plate + cover laid out on a 256 mm Bambu plate, with the callsign inlay as a separate part |
+| `hydra_wemos_X2D_green_white.3mf` | everything in one file for Bambu Studio: filament 1 = green (plate + callsign), filament 2 = white (cover), tree supports on the plate |
 | `hydra_wemos_cover_inlay_text.stl` | the callsign inlay alone (fills the engraving on the cover) |
 
 1. **Fit test.** It should slide into the slot with light friction and the holes should line up with
