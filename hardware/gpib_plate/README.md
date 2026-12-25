@@ -28,6 +28,7 @@ Nothing is drilled and nothing changes on the instrument.
 | `hydra_wemos_plate.step` | plate + cover, to open in FreeCAD (or any CAD) |
 | `hydra_wemos_plate.stl` | plate, in print orientation (standing on the tongue) |
 | `hydra_wemos_plate_cover.stl` | cover, in print orientation (top face on the bed) |
+| `print/` | 3MF ready for the slicer, fit test, inlay ([see Print](#print)) |
 | `3D.md`, `preview/` | light models for the 3D viewer; `preview/make_previews.py` regenerates them |
 
 ## Before printing: measure (caliper)
@@ -58,11 +59,26 @@ STL files.
 
 ## Print
 
-- **PETG or ASA** (not PLA: it softens near a warm instrument).
-- 0.2 mm layers, 3 perimeters, 30 % infill.
-- **Plate**: stands on the end of the tongue; enable **supports from the build plate only** for the
-  plate ring around the tongue (tree supports work well).
-- **Cover**: top face on the bed, no supports; the engraved callsign comes out crisp.
+Ready-made files in [`print/`](print/):
+
+| File | What |
+|---|---|
+| `hydra_wemos_fit_test.3mf` | **print this first** (≈5 min): a thin plate with the tongue and the two holes, to check the fit in the GPIB slot and the hole spacing |
+| `hydra_wemos_plate_X2D.3mf` | plate + cover laid out on a 256 mm Bambu plate, with the callsign inlay as a separate part |
+| `hydra_wemos_cover_inlay_text.stl` | the callsign inlay alone (fills the engraving on the cover) |
+
+1. **Fit test.** It should slide into the slot with light friction and the holes should line up with
+   the panel. Too tight → raise `fit_clear` (0.25–0.3); loose → lower it (0.15); wrong size →
+   correct `slot_len` / `slot_w` / `gpib_pitch`. Then run the macro again and
+   `python3 print/make_print_files.py` (from this folder) to rebuild the print files.
+2. **Plate**: it stands on the end of the tongue; enable **supports, build plate only** (tree) for the
+   ring of plate around the tongue.
+3. **Cover**: top face on the bed, no supports. On a two-colour printer, when Bambu Studio asks,
+   load the 3MF *as a single object with multiple parts* and give the inlay part the second colour:
+   the callsign comes out inlaid in the first layers.
+
+Settings: PLA is fine on the back of the Hydra (PETG/ASA if it lives in a warm rack), 0.2 mm layers,
+3 walls, 25–30 % infill.
 
 ## Parts
 
