@@ -48,6 +48,9 @@ config = f'''<?xml version="1.0" encoding="UTF-8"?>
   <object id="11">
     <metadata key="name" value="Hydra cover (white + green text)"/>
     <metadata key="extruder" value="2"/>
+    <metadata key="enable_support" value="1"/>
+    <metadata key="support_type" value="tree(auto)"/>
+    <metadata key="support_on_build_plate_only" value="1"/>
     <part id="3" subtype="normal_part">
       <metadata key="name" value="cover"/>
       <metadata key="extruder" value="2"/>
@@ -71,10 +74,14 @@ ct = ('<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxm
       '<Default Extension="config" ContentType="text/xml"/></Types>')
 rels = ('<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
         '<Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>')
-out = 'hydra_wemos_X2D_green_white.3mf'
+out = 'hydra_wemos_X2D_verde_bianco.3mf'
 with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
     z.writestr('[Content_Types].xml', ct)
     z.writestr('_rels/.rels', rels)
     z.writestr('3D/3dmodel.model', '\n'.join(model))
     z.writestr('Metadata/model_settings.config', config)
+    # filament colours: without them Bambu Studio collapses the project to one filament
+    import json
+    z.writestr('Metadata/project_settings.config', json.dumps({
+        'filament_colour': [GREEN, WHITE], 'filament_type': ['PLA', 'PLA']}, indent=4))
 print('written', out)
